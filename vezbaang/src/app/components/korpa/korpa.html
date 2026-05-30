@@ -1,0 +1,48 @@
+<div class="korpa-container">
+  <h2>Vasa Korpa za Kupovinu</h2>
+
+  <div *ngIf="obavestenje" class="alert-success">
+    {{ obavestenje }}
+  </div>
+
+  <div *ngIf="stavke.length === 0 && !obavestenje" class="prazna-korpa">
+    <p>Nemate dodatih proizvoda. Vratite se u prodavnicu.</p>
+  </div>
+
+  <div *ngIf="stavke.length > 0">
+    <table class="korpa-tabela">
+      <thead>
+        <tr>
+          <th>Proizvod</th>
+          <th>Kolicina</th>
+          <th>Cena po komadu</th>
+          <th>Ukupno</th>
+          <th>Akcija</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of stavke; let i = index">
+          <td>
+            <span class="proizvod-naziv">{{ s.productName }}</span>
+            <br>
+            <small class="proizvod-kod">({{ s.productCode }})</small>
+          </td>
+          <td class="tekst-centar">{{ s.quantityOrdered }}</td>
+          <td class="tekst-centar">{{ s.buyPrice }} EUR</td>
+          <td class="tekst-centar">{{ (s.buyPrice || 0) * s.quantityOrdered }} EUR</td>
+          <td class="tekst-centar">
+            <button (click)="korpaService.izbaciIzKorpe(i)" class="btn-ukloni">Ukloni</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="ukupna-suma">Ukupan iznos: <span>{{ ukupnaSuma }} EUR</span></h3>
+
+    <div class="akcija-kontejner">
+      <button (click)="naruciSve()" class="btn-naruci">
+        Potvrdi narudzbinu i kupi
+      </button>
+    </div>
+  </div>
+</div>

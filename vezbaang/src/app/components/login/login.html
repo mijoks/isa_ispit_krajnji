@@ -1,0 +1,50 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <h2>Dobrodosli nazad</h2>
+      <p>Unesite svoje podatke za pristup sistemu</p>
+    </div>
+
+    <div class="error-banner" *ngIf="errorMessage">
+      <span class="error-text">{{ errorMessage }}</span>
+    </div>
+
+    <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+      
+      <div class="input-group">
+        <label for="username">Korisnicko ime</label>
+        <div class="input-wrapper">
+          <input 
+            type="text" 
+            id="username" 
+            name="username"
+            [(ngModel)]="loginData.username" 
+            placeholder="npr. stevan123" 
+            required
+            #usernameInput="ngModel">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="password">Lozinka</label>
+        <div class="input-wrapper">
+          <input 
+            type="password" 
+            id="password" 
+            name="password"
+            [(ngModel)]="loginData.password" 
+            placeholder="••••••••" 
+            required
+            #passwordInput="ngModel">
+        </div>
+      </div>
+
+      <button type="submit" class="login-btn" [disabled]="!loginForm.form.valid">
+        Uloguj se
+      </button>
+      <div class="form-footer">
+        Nemate nalog? <span class="redirect-link" (click)="goToRegister()">Napravite nalog ovde</span>
+      </div>
+    </form>
+  </div>
+</div>

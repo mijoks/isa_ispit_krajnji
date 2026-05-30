@@ -1,0 +1,55 @@
+<div class="dashboard-container">
+  <nav class="navbar">
+    <div class="logo">Dashboard Sistema</div>
+    <div class="nav-actions">
+      <button class="cart-btn" routerLink="/korpa">
+        Korpa <span class="cart-badge" *ngIf="korpaService.getStavke().length > 0">{{ korpaService.getStavke().length
+          }}</span>
+      </button>
+      <button class="logout-btn" (click)="onLogout()">Odjavi se</button>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="header-section">
+      <h1>Lista proizvoda iz baze</h1>
+      <p>Pregled svih dostupnih artikala u sistemu</p>
+    </div>
+
+    <div class="table-container">
+      <table class="products-table">
+        <thead>
+          <tr>
+            <th>Kod proizvoda</th>
+            <th>Naziv proizvoda</th>
+            <th>Cena</th>
+            <th>Količina</th>
+            <th>Akcija</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let product of products">
+            <td><strong>{{ product.productCode }}</strong></td>
+            <td>{{ product.productName }}</td>
+            <td>{{ product.buyPrice | currency:'EUR':'symbol':'1.2-2' }}</td>
+            <td>
+              <span class="badge" [class.low-stock]="product.quantityInStock < 5">
+                {{ product.quantityInStock }} kom
+              </span>
+            </td>
+            <td>
+              <button class="btn-dodaj" (click)="korpaService.dodajUKorpu(product); cdr.detectChanges()"
+                [disabled]="product.quantityInStock === 0">
+                {{ product.quantityInStock > 0 ? 'Dodaj u korpu' : 'Nema na stanju' }}
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="products.length === 0">
+            <td colspan="5" class="empty-message">Nema pronađenih proizvoda u bazi podataka.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>

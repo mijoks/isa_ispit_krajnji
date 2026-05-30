@@ -1,0 +1,117 @@
+.korpa-container {
+  padding: 30px;
+  max-width: 800px;
+  margin: 0 auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h2 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.alert-success {
+  background-color: #d4edda;
+  color: #155724;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  border: 1px solid #c3e6cb;
+  font-weight: 500;
+}
+
+.prazna-korpa {
+  color: #666;
+  font-style: italic;
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.korpa-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.korpa-tabela th {
+  background-color: #f2f2f2;
+  color: #444;
+  font-weight: 600;
+  padding: 12px 10px;
+  border-bottom: 2px solid #ddd;
+}
+
+.korpa-tabela td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+
+.proizvod-naziv {
+  font-weight: 600;
+  color: #222;
+}
+
+.proizvod-kod {
+  color: #888;
+}
+
+.tekst-centar {
+  text-align: center;
+}
+
+.btn-ukloni {
+  color: #dc3545;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.btn-ukloni:hover {
+  color: #bd2130;
+  text-decoration: underline;
+}
+
+.ukupna-suma {
+  text-align: right;
+  color: #333;
+  margin-top: 15px;
+}
+
+.ukupna-suma span {
+  color: #28a745;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.akcija-kontejner {
+  text-align: right;
+  margin-top: 20px;
+}
+
+.btn-naruci {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-naruci:hover {
+  background-color: #218838;
+}
+
+.btn-naruci:active {
+  transform: scale(0.98);
+}
